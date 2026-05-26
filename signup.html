@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Signup | Smart Dukaan</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+
+    <h2>Smart Dukaan</h2>
+
+    <div>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="features.html">Features</a>
+      <a href="login.html">Login</a>
+    </div>
+
+  </nav>
+
+  <!-- SIGNUP FORM -->
+  <div class="form-container">
+
+    <!-- PRICING BOX -->
+    <div style="
+      background: linear-gradient(135deg,#22c55e,#16a34a);
+      padding:25px;
+      border-radius:14px;
+      margin-bottom:25px;
+      text-align:center;
+    ">
+
+      <h1 style="margin-bottom:10px;">
+        ₹499 / month
+      </h1>
+
+      <p style="color:white;">
+        Smart Retail Management For Modern Shops
+      </p>
+
+    </div>
+
+    <h2>Create Your Account</h2>
+
+    <p style="color:#cbd5e1; margin-bottom:25px; text-align:center;">
+      Start managing your retail business smarter.
+    </p>
+
+    <input type="email" id="email" placeholder="Enter Email">
+
+    <input type="password" id="password" placeholder="Create Password">
+
+    <button class="btn" style="width:100%;" onclick="signup()">
+      Continue To Payment
+    </button>
+
+    <p style="margin-top:20px; text-align:center; color:#cbd5e1;">
+
+      Already have an account?
+
+      <a href="login.html" style="color:#22c55e;">
+        Login
+      </a>
+
+    </p>
+
+  </div>
+
+  <!-- FIREBASE -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+  <!-- FIREBASE CONFIG -->
+  <script>
+
+    var firebaseConfig = {
+      apiKey: "AIzaSyAtSPReqAhlZqJ9WOgCECNx194x482rd1k",
+      authDomain: "smart-dukaan-b1004.firebaseapp.com",
+      databaseURL: "https://smart-dukaan-b1004-default-rtdb.firebaseio.com",
+      projectId: "smart-dukaan-b1004",
+      storageBucket: "smart-dukaan-b1004.firebasestorage.app",
+      messagingSenderId: "159484725206",
+      appId: "1:159484725206:web:9b30da3550eb12caba0677"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+
+  </script>
+
+  <!-- SIGNUP FUNCTION -->
+  <script>
+
+    function signup() {
+
+      var email = document.getElementById("email").value;
+
+      var password = document.getElementById("password").value;
+
+      // VALIDATION
+      if(email === "" || password === ""){
+
+        alert("Please fill all fields");
+
+        return;
+      }
+
+      // FIREBASE SIGNUP
+      firebase.auth().createUserWithEmailAndPassword(email, password)
+
+      .then(function(userCredential) {
+
+        var user = userCredential.user;
+
+        // USER DATABASE STRUCTURE
+        firebase.database().ref("users/" + user.uid).set({
+
+          email: email,
+
+          subscriptionPlan: "Premium",
+
+          paymentStatus: "Pending",
+
+          createdAt: new Date().toISOString(),
+
+          profile: {
+            shopName: "",
+            ownerName: "",
+            phone: "",
+            businessType: ""
+          },
+
+          items: {},
+
+          sales: {},
+
+          inventory: {},
+
+          suppliers: {},
+
+          customers: {},
+
+          notifications: {},
+
+          recommendations: {}
+
+        });
+
+        alert("Account Created 🎉");
+
+        // PAYMENT PAGE
+        window.location.href = "payment.html";
+
+      })
+
+      .catch(function(error) {
+
+        alert(error.message);
+
+      });
+
+    }
+
+  </script>
+
+</body>
+
+</html>

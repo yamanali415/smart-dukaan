@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Payment | Smart Dukaan</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+
+    <h2>Smart Dukaan</h2>
+
+    <div>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="features.html">Features</a>
+      <a href="login.html">Login</a>
+    </div>
+
+  </nav>
+
+  <!-- PAYMENT BOX -->
+  <div class="form-container">
+
+    <h2 style="margin-bottom:10px;">
+      Complete Your Subscription
+    </h2>
+
+    <p style="color:#cbd5e1; margin-bottom:25px;">
+      Unlock all premium retail management features.
+    </p>
+
+    <!-- PLAN -->
+    <div style="
+      background: linear-gradient(135deg,#22c55e,#16a34a);
+      padding:20px;
+      border-radius:14px;
+      margin-bottom:25px;
+      text-align:center;
+    ">
+
+      <h1 style="margin-bottom:10px;">
+        ₹499 / month
+      </h1>
+
+      <p>
+        Smart Dukaan Premium Plan
+      </p>
+
+    </div>
+
+    <!-- FAKE PAYMENT OPTIONS -->
+
+    <input type="text" placeholder="Card Holder Name">
+
+    <input type="text" placeholder="Card Number">
+
+    <input type="text" placeholder="UPI ID">
+
+    <!-- PAY BUTTON -->
+    <button class="btn" style="width:100%;" onclick="makePayment()">
+
+      Pay ₹499
+
+    </button>
+
+    <p style="
+      margin-top:20px;
+      color:#cbd5e1;
+      font-size:14px;
+      text-align:center;
+    ">
+
+      Secure payment simulation for demo purpose
+
+    </p>
+
+  </div>
+
+  <!-- PAYMENT SCRIPT -->
+  <script>
+
+    function makePayment(){
+
+      alert("Payment Successful 🎉");
+
+      // REDIRECT TO DASHBOARD
+      window.location.href = "dashboard.html";
+
+    }
+
+  </script>
+
+</body>
+
+</html>

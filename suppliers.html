@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <title>Suppliers | Smart Dukaan</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial;
+    }
+
+    body{
+      display:flex;
+      background:linear-gradient(135deg,#0f172a,#1e3a8a);
+      color:white;
+      min-height:100vh;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar{
+      width:250px;
+      min-height:100vh;
+      background:#111827;
+      padding:25px;
+      position:sticky;
+      top:0;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:bold;
+      color:#22c55e;
+      margin-bottom:40px;
+    }
+
+    .menu{
+      background:#1e293b;
+      padding:14px;
+      border-radius:10px;
+      margin-bottom:15px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .menu:hover{
+      background:#334155;
+      transform:translateX(5px);
+    }
+
+    .active{
+      background:#22c55e;
+    }
+
+    /* MAIN */
+
+    .main{
+      flex:1;
+      padding:30px;
+    }
+
+    .top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:25px;
+      flex-wrap:wrap;
+      gap:15px;
+    }
+
+    .email-box{
+      background:#1e293b;
+      padding:12px 18px;
+      border-radius:10px;
+    }
+
+    /* SUMMARY */
+
+    .summary-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+      margin-bottom:25px;
+    }
+
+    .summary-card{
+      background:#1e293b;
+      padding:22px;
+      border-radius:16px;
+    }
+
+    .summary-card h3{
+      color:#cbd5e1;
+      margin-bottom:10px;
+      font-size:16px;
+    }
+
+    .summary-card h1{
+      color:#22c55e;
+      font-size:30px;
+    }
+
+    /* FORM */
+
+    .box{
+      background:#1e293b;
+      padding:30px;
+      border-radius:18px;
+      margin-bottom:30px;
+    }
+
+    .box h2{
+      margin-bottom:20px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:15px;
+    }
+
+    input,
+    textarea{
+      width:100%;
+      padding:13px;
+      border:none;
+      border-radius:10px;
+      margin-top:10px;
+    }
+
+    textarea{
+      resize:none;
+      height:90px;
+    }
+
+    .btn{
+      width:100%;
+      padding:13px;
+      border:none;
+      border-radius:10px;
+      background:#22c55e;
+      color:white;
+      cursor:pointer;
+      font-size:16px;
+      margin-top:15px;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#16a34a;
+    }
+
+    /* SEARCH */
+
+    .search-box{
+      background:#1e293b;
+      padding:20px;
+      border-radius:16px;
+      margin-bottom:25px;
+    }
+
+    /* SUPPLIER CARD */
+
+    .supplier-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:20px;
+    }
+
+    .supplier-card{
+      background:#1e293b;
+      padding:22px;
+      border-radius:16px;
+      border-left:5px solid #22c55e;
+    }
+
+    .supplier-card h2{
+      color:#22c55e;
+      margin-bottom:12px;
+    }
+
+    .supplier-card p{
+      margin-bottom:8px;
+      color:#e2e8f0;
+    }
+
+    .pending{
+      color:#ef4444;
+      font-weight:bold;
+    }
+
+    .paid{
+      color:#22c55e;
+      font-weight:bold;
+    }
+
+    .btn-group{
+      display:flex;
+      gap:10px;
+      margin-top:15px;
+      flex-wrap:wrap;
+    }
+
+    .mini-btn{
+      background:#334155;
+      padding:10px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .mini-btn:hover{
+      background:#475569;
+    }
+
+    .delete-btn{
+      background:#ef4444;
+    }
+
+    .delete-btn:hover{
+      background:#dc2626;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+
+  <div class="sidebar">
+
+    <div class="logo">
+      Smart Dukaan
+    </div>
+
+    <div class="menu" onclick="goTo('dashboard.html')">
+      🏠 Dashboard
+    </div>
+
+    <div class="menu" onclick="goTo('sales.html')">
+      💰 Sales
+    </div>
+
+    <div class="menu" onclick="goTo('inventory.html')">
+      📦 Inventory
+    </div>
+
+    <div class="menu" onclick="goTo('customers.html')">
+      👥 Customers
+    </div>
+
+    <div class="menu active">
+      🚚 Suppliers
+    </div>
+
+    <div class="menu" onclick="goTo('notifications.html')">
+      🔔 Notifications
+    </div>
+
+    <div class="menu" onclick="goTo('recommendations.html')">
+      📈 Recommendations
+    </div>
+
+    <div class="menu" onclick="logout()">
+      🚪 Logout
+    </div>
+
+  </div>
+
+  <!-- MAIN -->
+
+  <div class="main">
+
+    <!-- TOP -->
+
+    <div class="top">
+
+      <div>
+
+        <h1>
+          Supplier Management
+        </h1>
+
+        <p style="margin-top:8px;color:#cbd5e1;">
+          Manage supplier payments and stock purchases
+        </p>
+
+      </div>
+
+      <div class="email-box" id="userEmail">
+        Loading...
+      </div>
+
+    </div>
+
+    <!-- SUMMARY -->
+
+    <div class="summary-grid">
+
+      <div class="summary-card">
+
+        <h3>
+          Total Suppliers
+        </h3>
+
+        <h1 id="totalSuppliers">
+          0
+        </h1>
+
+      </div>
+
+      <div class="summary-card">
+
+        <h3>
+          Pending Payments
+        </h3>
+
+        <h1 id="pendingPayments">
+          ₹0
+        </h1>
+
+      </div>
+
+      <div class="summary-card">
+
+        <h3>
+          Total Purchases
+        </h3>
+
+        <h1 id="totalPurchases">
+          ₹0
+        </h1>
+
+      </div>
+
+    </div>
+
+    <!-- ADD SUPPLIER -->
+
+    <div class="box">
+
+      <h2>
+        Add Supplier
+      </h2>
+
+      <div class="grid">
+
+        <div>
+          <label>Supplier Name</label>
+          <input type="text" id="supplierName" placeholder="Supplier Name">
+        </div>
+
+        <div>
+          <label>Phone Number</label>
+          <input type="text" id="supplierPhone" placeholder="Phone Number">
+        </div>
+
+        <div>
+          <label>Item Name</label>
+          <input type="text" id="itemName" placeholder="Item Name">
+        </div>
+
+        <div>
+          <label>Quantity</label>
+          <input type="number" id="quantity" placeholder="Quantity">
+        </div>
+
+        <div>
+          <label>Price Per Piece</label>
+          <input type="number" id="pricePerPiece" placeholder="Price Per Piece">
+        </div>
+
+        <div>
+          <label>Total Cost</label>
+          <input type="number" id="totalCost" placeholder="Total Cost">
+        </div>
+
+        <div>
+          <label>Paid Amount</label>
+          <input type="number" id="paidAmount" placeholder="Paid Amount">
+        </div>
+
+        <div>
+          <label>Remaining Amount</label>
+          <input type="number" id="remainingAmount" placeholder="Remaining Amount">
+        </div>
+
+        <div>
+          <label>Transaction Date</label>
+          <input type="date" id="transactionDate">
+        </div>
+
+        <div>
+          <label>Due Date</label>
+          <input type="date" id="dueDate">
+        </div>
+
+      </div>
+
+      <textarea id="notes" placeholder="Notes"></textarea>
+
+      <button class="btn" onclick="addSupplier()">
+        Save Supplier
+      </button>
+
+    </div>
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search Supplier..."
+        onkeyup="searchSuppliers()"
+      >
+
+    </div>
+
+    <!-- SUPPLIER LIST -->
+
+    <div
+      class="supplier-grid"
+      id="supplierList"
+    >
+
+    </div>
+
+  </div>
+
+  <!-- FIREBASE -->
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+  <!-- CONFIG -->
+
+  <script>
+
+    var firebaseConfig = {
+
+      apiKey: "AIzaSyAtSPReqAhlZqJ9WOgCECNx194x482rd1k",
+
+      authDomain: "smart-dukaan-b1004.firebaseapp.com",
+
+      databaseURL: "https://smart-dukaan-b1004-default-rtdb.firebaseio.com",
+
+      projectId: "smart-dukaan-b1004"
+
+    };
+
+    if (!firebase.apps.length) {
+
+      firebase.initializeApp(firebaseConfig);
+
+    }
+
+  </script>
+
+  <!-- LOGIC -->
+
+  <script>
+
+    var currentUser;
+
+    var supplierData = {};
+
+    // LOGIN CHECK
+
+    firebase.auth().onAuthStateChanged(function(user){
+
+      if(user){
+
+        currentUser = user;
+
+        document.getElementById("userEmail").innerText =
+          user.email;
+
+        loadSuppliers();
+
+      }
+
+      else{
+
+        window.location.href = "login.html";
+
+      }
+
+    });
+
+    // AUTO TOTAL COST
+
+    document.getElementById("quantity")
+    .addEventListener("input", calculateTotal);
+
+    document.getElementById("pricePerPiece")
+    .addEventListener("input", calculateTotal);
+
+    function calculateTotal(){
+
+      var qty =
+        Number(
+          document.getElementById("quantity").value
+        );
+
+      var price =
+        Number(
+          document.getElementById("pricePerPiece").value
+        );
+
+      document.getElementById("totalCost").value =
+        qty * price;
+
+    }
+
+    // ADD SUPPLIER
+
+    function addSupplier(){
+
+      var supplierName =
+        document.getElementById("supplierName").value;
+
+      var supplierPhone =
+        document.getElementById("supplierPhone").value;
+
+      var itemName =
+        document.getElementById("itemName").value;
+
+      var quantity =
+        document.getElementById("quantity").value;
+
+      var pricePerPiece =
+        document.getElementById("pricePerPiece").value;
+
+      var totalCost =
+        document.getElementById("totalCost").value;
+
+      var paidAmount =
+        document.getElementById("paidAmount").value;
+
+      var remainingAmount =
+        document.getElementById("remainingAmount").value;
+
+      var transactionDate =
+        document.getElementById("transactionDate").value;
+
+      var dueDate =
+        document.getElementById("dueDate").value;
+
+      var notes =
+        document.getElementById("notes").value;
+
+      if(
+        supplierName === "" ||
+        itemName === "" ||
+        quantity === ""
+      ){
+
+        alert("Please fill required fields");
+
+        return;
+
+      }
+
+      var supplierInfo = {
+
+        supplierName: supplierName,
+
+        supplierPhone: supplierPhone,
+
+        itemName: itemName,
+
+        quantity: Number(quantity),
+
+        pricePerPiece: Number(pricePerPiece),
+
+        totalCost: Number(totalCost),
+
+        paidAmount: Number(paidAmount),
+
+        remainingAmount: Number(remainingAmount),
+
+        transactionDate: transactionDate,
+
+        dueDate: dueDate,
+
+        notes: notes,
+
+        createdAt: new Date().toISOString()
+
+      };
+
+      // SAVE SUPPLIER
+
+      firebase.database()
+
+      .ref(
+        "users/" +
+        currentUser.uid +
+        "/suppliers"
+      )
+
+      .push(supplierInfo);
+
+      // UPDATE INVENTORY
+
+      firebase.database()
+
+      .ref(
+        "users/" +
+        currentUser.uid +
+        "/inventory"
+      )
+
+      .once("value", function(snapshot){
+
+        var inventory = snapshot.val();
+
+        var found = false;
+
+        for(var key in inventory){
+
+          if(
+            inventory[key].itemName
+            .toLowerCase() ===
+            itemName.toLowerCase()
+          ){
+
+            found = true;
+
+            var updatedQty =
+              Number(inventory[key].quantity)
+              +
+              Number(quantity);
+
+            firebase.database()
+
+            .ref(
+              "users/" +
+              currentUser.uid +
+              "/inventory/" +
+              key
+            )
+
+            .update({
+
+              quantity: updatedQty
+
+            });
+
+          }
+
+        }
+
+        // IF ITEM NOT FOUND CREATE NEW
+
+        if(!found){
+
+          firebase.database()
+
+          .ref(
+            "users/" +
+            currentUser.uid +
+            "/inventory"
+          )
+
+          .push({
+
+            category:"",
+
+            subCategory:"",
+
+            itemName:itemName,
+
+            costPrice:Number(pricePerPiece),
+
+            sellingPrice:0,
+
+            quantity:Number(quantity),
+
+            notes:"Added from supplier",
+
+            createdAt:
+              new Date().toISOString()
+
+          });
+
+        }
+
+      });
+
+      // NOTIFICATION
+
+      if(Number(remainingAmount) > 0){
+
+        firebase.database()
+
+        .ref(
+          "users/" +
+          currentUser.uid +
+          "/notifications"
+        )
+
+        .push({
+
+          type:"supplier_due",
+
+          message:
+            "Payment pending for " +
+            supplierName,
+
+          dueDate: dueDate,
+
+          read:false,
+
+          createdAt:
+            new Date().toISOString()
+
+        });
+
+      }
+
+      alert("Supplier Added Successfully ✅");
+
+      clearFields();
+
+    }
+
+    // CLEAR FIELDS
+
+    function clearFields(){
+
+      document.getElementById("supplierName").value = "";
+
+      document.getElementById("supplierPhone").value = "";
+
+      document.getElementById("itemName").value = "";
+
+      document.getElementById("quantity").value = "";
+
+      document.getElementById("pricePerPiece").value = "";
+
+      document.getElementById("totalCost").value = "";
+
+      document.getElementById("paidAmount").value = "";
+
+      document.getElementById("remainingAmount").value = "";
+
+      document.getElementById("transactionDate").value = "";
+
+      document.getElementById("dueDate").value = "";
+
+      document.getElementById("notes").value = "";
+
+    }
+
+    // LOAD SUPPLIERS
+
+    function loadSuppliers(){
+
+      firebase.database()
+
+      .ref(
+        "users/" +
+        currentUser.uid +
+        "/suppliers"
+      )
+
+      .on("value", function(snapshot){
+
+        supplierData = snapshot.val() || {};
+
+        renderSuppliers(supplierData);
+
+      });
+
+    }
+
+    // RENDER SUPPLIERS
+
+    function renderSuppliers(data){
+
+      var html = "";
+
+      var totalSuppliers = 0;
+
+      var pendingPayments = 0;
+
+      var totalPurchases = 0;
+
+      for(var key in data){
+
+        var supplier = data[key];
+
+        totalSuppliers++;
+
+        pendingPayments +=
+          Number(supplier.remainingAmount || 0);
+
+        totalPurchases +=
+          Number(supplier.totalCost || 0);
+
+        html += `
+
+          <div class="supplier-card">
+
+            <h2>
+              ${supplier.supplierName}
+            </h2>
+
+            <p>
+              📞 Phone:
+              ${supplier.supplierPhone || "-"}
+            </p>
+
+            <p>
+              📦 Item:
+              ${supplier.itemName}
+            </p>
+
+            <p>
+              🔢 Quantity:
+              ${supplier.quantity}
+            </p>
+
+            <p>
+              💵 Price Per Piece:
+              ₹${supplier.pricePerPiece}
+            </p>
+
+            <p>
+              💰 Total Cost:
+              ₹${supplier.totalCost}
+            </p>
+
+            <p>
+              ✅ Paid:
+              ₹${supplier.paidAmount}
+            </p>
+
+            <p class="
+              ${
+                Number(supplier.remainingAmount) > 0
+                ?
+                'pending'
+                :
+                'paid'
+              }
+            ">
+
+              Remaining:
+              ₹${supplier.remainingAmount}
+
+            </p>
+
+            <p>
+              📅 Transaction Date:
+              ${supplier.transactionDate || "-"}
+            </p>
+
+            <p>
+              ⏰ Due Date:
+              ${supplier.dueDate || "-"}
+            </p>
+
+            <p>
+              📝 Notes:
+              ${supplier.notes || "-"}
+            </p>
+
+            <div class="btn-group">
+
+              <div
+                class="mini-btn"
+                onclick="
+                  markPaid(
+                    '${key}'
+                  )
+                "
+              >
+                Mark Paid
+              </div>
+
+              <div
+                class="mini-btn delete-btn"
+                onclick="
+                  deleteSupplier(
+                    '${key}'
+                  )
+                "
+              >
+                Delete
+              </div>
+
+            </div>
+
+          </div>
+
+        `;
+
+      }
+
+      document.getElementById("supplierList").innerHTML =
+        html;
+
+      document.getElementById("totalSuppliers").innerText =
+        totalSuppliers;
+
+      document.getElementById("pendingPayments").innerText =
+        "₹" + pendingPayments;
+
+      document.getElementById("totalPurchases").innerText =
+        "₹" + totalPurchases;
+
+    }
+
+    // SEARCH
+
+    function searchSuppliers(){
+
+      var search =
+        document.getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+      var filtered = {};
+
+      for(var key in supplierData){
+
+        var supplier =
+          supplierData[key];
+
+        var name =
+          (supplier.supplierName || "")
+          .toLowerCase();
+
+        var item =
+          (supplier.itemName || "")
+          .toLowerCase();
+
+        if(
+          name.includes(search) ||
+          item.includes(search)
+        ){
+
+          filtered[key] = supplier;
+
+        }
+
+      }
+
+      renderSuppliers(filtered);
+
+    }
+
+    // MARK PAID
+
+    function markPaid(key){
+
+      firebase.database()
+
+      .ref(
+        "users/" +
+        currentUser.uid +
+        "/suppliers/" +
+        key
+      )
+
+      .update({
+
+        remainingAmount:0
+
+      });
+
+      alert("Marked As Paid ✅");
+
+    }
+
+    // DELETE SUPPLIER
+
+    function deleteSupplier(key){
+
+      if(confirm("Delete Supplier?")){
+
+        firebase.database()
+
+        .ref(
+          "users/" +
+          currentUser.uid +
+          "/suppliers/" +
+          key
+        )
+
+        .remove();
+
+      }
+
+    }
+
+    // NAVIGATION
+
+    function goTo(page){
+
+      window.location.href = page;
+
+    }
+
+    // LOGOUT
+
+    function logout(){
+
+      firebase.auth().signOut()
+
+      .then(function(){
+
+        window.location.href =
+          "login.html";
+
+      });
+
+    }
+
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <title>Reports | Smart Dukaan</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+
+    body{
+      display:flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+      width:240px;
+      min-height:100vh;
+      background:#111827;
+      padding:25px;
+    }
+
+    .logo{
+      font-size:28px;
+      color:#22c55e;
+      font-weight:bold;
+      margin-bottom:40px;
+    }
+
+    .menu{
+      background:#1e293b;
+      padding:14px;
+      border-radius:10px;
+      margin-bottom:15px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .menu:hover{
+      background:#334155;
+      transform:translateX(5px);
+    }
+
+    /* MAIN */
+    .main{
+      flex:1;
+      padding:30px;
+    }
+
+    .top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:25px;
+    }
+
+    .email-box{
+      background:#1e293b;
+      padding:10px 16px;
+      border-radius:10px;
+    }
+
+    /* GRID */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:20px;
+      margin-bottom:30px;
+    }
+
+    .card{
+      background:#1e293b;
+      padding:25px;
+      border-radius:16px;
+    }
+
+    .card h2{
+      margin-top:0;
+      color:#22c55e;
+      font-size:20px;
+    }
+
+    .amount{
+      font-size:34px;
+      font-weight:bold;
+      margin-top:15px;
+    }
+
+    .sub{
+      margin-top:10px;
+      color:#cbd5e1;
+    }
+
+    /* REPORT TABLE */
+    .report-box{
+      background:#1e293b;
+      padding:25px;
+      border-radius:16px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:20px;
+    }
+
+    th,
+    td{
+      padding:14px;
+      border-bottom:1px solid #334155;
+      text-align:left;
+    }
+
+    th{
+      color:#22c55e;
+    }
+
+    .green{
+      color:#22c55e;
+    }
+
+    .red{
+      color:#ef4444;
+    }
+
+    .yellow{
+      color:#f59e0b;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="logo">
+      Smart Dukaan
+    </div>
+
+    <div class="menu" onclick="goTo('dashboard.html')">
+      🏠 Dashboard
+    </div>
+
+    <div class="menu" onclick="goTo('sales.html')">
+      💰 Sales
+    </div>
+
+    <div class="menu" onclick="goTo('inventory.html')">
+      📦 Inventory
+    </div>
+
+    <div class="menu" onclick="goTo('customers.html')">
+      👥 Customers
+    </div>
+
+    <div class="menu" onclick="goTo('suppliers.html')">
+      🚚 Suppliers
+    </div>
+
+    <div class="menu" onclick="goTo('recommendations.html')">
+      📈 Recommendations
+    </div>
+
+    <div class="menu">
+      📄 Reports
+    </div>
+
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOP -->
+    <div class="top">
+
+      <h1>
+        Business Reports
+      </h1>
+
+      <div class="email-box" id="userEmail">
+        Loading...
+      </div>
+
+    </div>
+
+    <!-- SUMMARY GRID -->
+    <div class="grid">
+
+      <div class="card">
+
+        <h2>
+          Total Sales
+        </h2>
+
+        <div class="amount green" id="totalSales">
+          ₹0
+        </div>
+
+        <div class="sub">
+          Overall business sales
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <h2>
+          Estimated Profit
+        </h2>
+
+        <div class="amount green" id="totalProfit">
+          ₹0
+        </div>
+
+        <div class="sub">
+          Based on inventory margin
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <h2>
+          Pending Customer Payments
+        </h2>
+
+        <div class="amount yellow" id="customerPending">
+          ₹0
+        </div>
+
+        <div class="sub">
+          Money to receive
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <h2>
+          Pending Supplier Payments
+        </h2>
+
+        <div class="amount red" id="supplierPending">
+          ₹0
+        </div>
+
+        <div class="sub">
+          Money to pay
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SALES TABLE -->
+    <div class="report-box">
+
+      <h2>
+        Recent Sales
+      </h2>
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Item
+            </th>
+
+            <th>
+              Quantity
+            </th>
+
+            <th>
+              Amount
+            </th>
+
+            <th>
+              Date
+            </th>
+
+          </tr>
+
+        </thead>
+
+        <tbody id="salesTable">
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- FIREBASE -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+  <!-- CONFIG -->
+  <script>
+
+    var firebaseConfig = {
+      apiKey: "AIzaSyAtSPReqAhlZqJ9WOgCECNx194x482rd1k",
+      authDomain: "smart-dukaan-b1004.firebaseapp.com",
+      databaseURL: "https://smart-dukaan-b1004-default-rtdb.firebaseio.com",
+      projectId: "smart-dukaan-b1004"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+
+  </script>
+
+  <!-- LOGIC -->
+  <script>
+
+    var currentUser;
+
+    firebase.auth().onAuthStateChanged(function(user){
+
+      if(user){
+
+        currentUser = user;
+
+        document.getElementById("userEmail").innerText =
+          user.email;
+
+        loadSales();
+
+        loadCustomerPending();
+
+        loadSupplierPending();
+
+      }
+
+      else{
+
+        window.location.href = "login.html";
+
+      }
+
+    });
+
+    // LOAD SALES
+    function loadSales(){
+
+      firebase.database()
+
+      .ref(
+        "users/" +
+        currentUser.uid +
+        "/sales"
+      )
+
+      .once("value", function(snapshot){
+
+        var data = snapshot.val();
+
+        var totalSales = 0;
+
+        var totalProfit = 0;
+
+        var html = "";
+
+        for(var key in data){
+
+          var sale = data[key];
+
+          totalSales +=
+            Number(sale.amount || 0);
+
+          totalProfit +=
+            Number(sale.profit || 0);
+
+          html += `
+
+            <tr>
+
+              <td>
+                ${sale.itemName || "-"}
+              </td>
+
+              <td>
+                ${sale.quantity || 0}
+              </td>
+
+              <td>
+                ₹${sale.amount || 0}
+              </td>
+
+              <td>
+                ${sale.date || "-"}
+              </td>
+
+            </tr>
+
+          `;
+
+        }
+
+        document.getElementById("totalSales").innerText =
+          "₹" + totalSales;
+
+        document.getElementById("totalProfit").innerText =
+          "₹" + totalProfit;
+
+        document.getElementById("salesTable").innerHTML =
+          html;
+
+      });
+
+    }
+
+    // CUSTOMER PENDING
+    function loadCustomerPending(){
+
+      firebase.database()
+
+      .ref(
+        "users/" +
+        currentUser.uid +
+        "/customers"
+      )
+
+      .once("value", function(snapshot){
+
+        var data = snapshot.val();
+
+        var pending = 0;
+
+        for(var key in data){
+
+          pending +=
+            Number(
+              data[key].remainingAmount || 0
+            );
+
+        }
+
+        document.getElementById("customerPending")
+          .innerText = "₹" + pending;
+
+      });
+
+    }
+
+    // SUPPLIER PENDING
+    function loadSupplierPending(){
+
+      firebase.database()
+
+      .ref(
+        "users/" +
+        currentUser.uid +
+        "/suppliers"
+      )
+
+      .once("value", function(snapshot){
+
+        var data = snapshot.val();
+
+        var pending = 0;
+
+        for(var key in data){
+
+          pending +=
+            Number(
+              data[key].remainingAmount || 0
+            );
+
+        }
+
+        document.getElementById("supplierPending")
+          .innerText = "₹" + pending;
+
+      });
+
+    }
+
+    // NAVIGATION
+    function goTo(page){
+
+      window.location.href = page;
+
+    }
+
+  </script>
+
+</body>
+
+</html>
